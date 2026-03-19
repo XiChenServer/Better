@@ -1,0 +1,17 @@
+---
+description: Better 懒人减肥 App 的前端开发规范
+globs: **/*
+alwaysApply: false
+---
+
+# Better App 前端约定
+
+- 使用 React Native + TypeScript，目录推荐：
+  - `src/screens`, `src/components`, `src/storage`, `src/utils`, `src/models`
+- 所有业务数据结构（`Profile`, `DailyFoodRecord`, `DailyExerciseRecord` 等）在 `src/models` 中集中定义，并保持类型完整。
+- 日期统一使用 `YYYY-MM-DD` 字符串，并通过工具函数（例如 `src/utils/date.ts` 中的 `formatDateKey`）生成。
+- 所有本地存储访问必须通过 `src/storage` 封装，不在 UI 组件中直接调用 AsyncStorage。
+- 本地存储键名以 `better_` 为前缀，例如：`better_profile`, `better_food_YYYY-MM-DD`, `better_exercise_YYYY-MM-DD`。
+- 组件使用 PascalCase 命名；自定义 hooks 使用 `useXxx` 命名。
+- UI 文案尽量鼓励、温和，避免造成焦虑，用“趋势”和“参考”描述体重与热量结果。
+
